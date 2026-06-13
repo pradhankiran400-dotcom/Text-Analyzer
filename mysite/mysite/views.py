@@ -15,6 +15,7 @@ def analyze(request):
     removepunc = request.POST.get('removepunc', 'off')
     capfirst = request.POST.get('capfirst', 'off')
     new = request.POST.get('newlineremover', 'off')
+    small = request.POST.get('lower text','off')
 
     if removepunc == "on":
         punctuations = string.punctuation
@@ -41,6 +42,13 @@ def analyze(request):
                 analyzed = analyzed + char
         params = {'purpose': 'NewLine Remover', 'analyzed_text': analyzed}
         djtext = analyzed
+
+    elif(small == 'on'):
+        analyzed = ''
+        for char in djtext:
+            analyzed = analyzed +char.lower()
+        params = {'purpose': 'Lower the Text', 'analyzed_text': analyzed}
+        return render(request,'analyze.html',params)
 
         
     if(removepunc != 'on' and capfirst != 'on' and new != 'on'):
